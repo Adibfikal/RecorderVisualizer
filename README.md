@@ -5,7 +5,9 @@ This Python script reads JSON recording files containing 3D object detection dat
 ## Features
 
 - **Static 3D Plots**: Visualize all detections across selected frames
-- **Animated Visualization**: Watch detections change over time
+- **Static 2D Plots**: View detections in XY, XZ, or YZ planes
+- **Animated 3D Visualization**: Watch detections change over time in 3D
+- **Side-by-Side 2D/3D Animation**: View 2D and 3D animations simultaneously
 - **Data Summary**: Get statistics about the recording
 - **Multiple Classes**: Different object classes are color-coded
 - **Tracker IDs**: Shows object tracking information
@@ -37,6 +39,12 @@ python visualize_3d_detections.py recording_20250724_004429_detection_detections
 # Create animation
 python visualize_3d_detections.py recording_20250724_004429_detection_detections.json --mode animate
 
+# Create side-by-side 2D/3D animation
+python visualize_3d_detections.py recording_20250724_004429_detection_detections.json --mode sidebyside
+
+# Side-by-side animation with XZ view
+python visualize_3d_detections.py recording_20250724_004429_detection_detections.json --mode sidebyside --view-2d xz
+
 # Static plot with specific frames
 python visualize_3d_detections.py recording_20250724_004429_detection_detections.json --mode static --frames 0 10 20
 
@@ -46,8 +54,8 @@ python visualize_3d_detections.py recording_20250724_004429_detection_detections
 # Save plot to file
 python visualize_3d_detections.py recording_20250724_004429_detection_detections.json --save plot.png
 
-# Save animation to file
-python visualize_3d_detections.py recording_20250724_004429_detection_detections.json --mode animate --save animation.gif
+# Save side-by-side animation to file
+python visualize_3d_detections.py recording_20250724_004429_detection_detections.json --mode sidebyside --save sidebyside_animation.gif
 ```
 
 ### Interactive Example
@@ -71,11 +79,17 @@ visualizer.load_data()
 # Print summary
 visualizer.print_summary()
 
-# Create static plot
+# Create static 3D plot
 visualizer.plot_static_3d()
 
-# Create animation
+# Create static 2D plot
+visualizer.plot_static_2d(view='xy')
+
+# Create 3D animation
 visualizer.animate_3d(frame_step=2, interval=150)
+
+# Create side-by-side 2D/3D animation
+visualizer.animate_2d_3d_sidebyside(frame_step=2, interval=150, view_2d='xy')
 ```
 
 ## JSON File Format
